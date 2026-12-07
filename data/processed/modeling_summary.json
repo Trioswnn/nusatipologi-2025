@@ -1,0 +1,21 @@
+{
+  "config": {
+    "K": 3,
+    "w": 1.2,
+    "ta": 1.8,
+    "ka": 1.2,
+    "dbscan_eps": 1.3,
+    "dbscan_min_samples": 5,
+    "random_state": 42
+  },
+  "pca_explained_variance_ratio": [
+    0.4608,
+    0.2044
+  ],
+  "pca_total_variance_2d": 0.6652,
+  "kmeans_inertia_k3": 1764.349,
+  "agreement_kmeans_vs_fcm_pct": 99.61,
+  "agreement_fcm_vs_fpcm_pct": 100.0,
+  "dbscan_13_noise_count": 48,
+  "fcm_ambiguous_lt_065_count": 21
+}

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaTipologi 2025 — Observatorium Tipologi Sosial-Ekonomi 514 Kab/Kota</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Ccircle cx='10' cy='11' r='3.5' fill='%23D97706'/%3E%3Ccircle cx='22' cy='11' r='3.5' fill='%233B82F6'/%3E%3Ccircle cx='16' cy='22' r='3.5' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/vendor/plotly.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Kiri: Bersih, Fokus pada Identitas, Navigasi, & Metadata -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" width="24" height="24">
+            <path d="M8.5 9.5L19.5 9.5M9.5 11L14 19M18.5 11L14 19" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8.5" cy="9.5" r="3.2" fill="#F59E0B"/>
+            <circle cx="19.5" cy="9.5" r="3.2" fill="#3B82F6"/>
+            <circle cx="14" cy="19.5" r="3.2" fill="#14B8A6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">NusaTipologi <span class="brand-year">2025</span></div>
+          <div class="brand-sub">Atlas Sosial-Ekonomi Kab/Kota</div>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Tahapan">
+        <div class="nav-label">Alur Eksplorasi</div>
+        <div class="nav-list">
+          <button class="nav-item active" data-tab="overview" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/><rect x="11" y="11" width="6" height="6" rx="1.2"/></svg>
+            <span>1. Ringkasan Eksekutif</span>
+          </button>
+          <button class="nav-item" data-tab="eda" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 15.5h14M5 13V8M10 13V4M15 13v-3"/></svg>
+            <span>2. Kualitas Data &amp; EDA</span>
+          </button>
+          <button class="nav-item" data-tab="modeling" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6.5" cy="7" r="2.2"/><circle cx="13.5" cy="6.5" r="2.2"/><circle cx="10" cy="13.5" r="2.2"/><path d="M8.5 7h2.8M7.6 9l1.4 2.5M12.4 8.6L11 11.5"/></svg>
+            <span>3. Eksplorasi Model</span>
+          </button>
+          <button class="nav-item" data-tab="comparison" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h14M3 10h14M3 15h9"/></svg>
+            <span>4. Komparasi Metode</span>
+          </button>
+          <button class="nav-item" data-tab="profiles" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2.5l6.5 3.5v7.5L10 17l-6.5-3.5V6L10 2.5z"/><path d="M10 10v7M10 10l6.5-4M10 10L3.5 6"/></svg>
+            <span>5. Profil &amp; Batasan</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="meta-box">
+        <div class="nav-label" style="margin-bottom:6px;">Cakupan Dataset</div>
+        <div class="meta-row"><span>Periode Referensi</span><b>Tahun 2025</b></div>
+        <div class="meta-row"><span>Unit Observasi</span><b>514 Kab/Kota</b></div>
+        <div class="meta-row"><span>Cakupan Wilayah</span><b>38 Provinsi</b></div>
+        <div class="meta-row"><span>Fitur Pengelompokan</span><b>6 Indikator</b></div>
+        <div class="meta-row"><span>Variabel Konteks</span><b>6 Indikator</b></div>
+        <div class="meta-row"><span>Sumber Data</span><b>Publikasi BPS RI</b></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div>NusaTipologi • Edisi Data 2025</div>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="header-title">Ringkasan Eksekutif &amp; Kerangka Analisis</h1>
+          <p class="page-sub" id="header-sub">Pemetaan kemiskinan, pendidikan, dan ketenagakerjaan 514 kabupaten/kota tahun 2025</p>
+        </div>
+        <div class="toolbar">
+          <span class="status-pill" id="api-status">Siap</span>
+        </div>
+      </header>
+
+      <!-- TAB 1: RINGKASAN EKSEKUTIF -->
+      <section class="tab-panel active" id="tab-overview">
+        <!-- 1. Strip Konteks Ringan (Non-Teknis, Selaras Gaya Editorial) -->
+        <div class="editorial-strip">
+          <div class="editorial-strip-main">
+            <div class="editorial-kicker">Mengapa Pemetaan Multi-Dimensi Dibutuhkan</div>
+            <p class="editorial-text">
+              Mengurutkan daerah hanya dari persentase kemiskinan berisiko mengaburkan wilayah berpenduduk padat dengan beban jiwa miskin besar. Pengelompokan berbasis tiga dimensi—kemiskinan &amp; biaya hidup, pendidikan, serta pasar kerja—membagi 514 kabupaten/kota menjadi tiga tipologi sekaligus memisahkan wilayah perbatasan dan ekstrem.
+            </p>
+          </div>
+          <div class="editorial-flags">
+            <div class="editorial-flag flag-trans">
+              <div class="flag-val">21</div>
+              <div class="flag-lbl"><b>Wilayah Perbatasan</b><span>Berada di zona transisi antartipologi</span></div>
+            </div>
+            <div class="editorial-flag flag-ext">
+              <div class="flag-val">48</div>
+              <div class="flag-lbl"><b>Wilayah Ekstrem</b><span>Menyimpang jauh dari pola kepadatan nasional</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Pita Proporsi Terpadu (Header Legenda Simetris + Batang Murni Proporsional) -->
+        <div class="prop-strip-wrap">
+          <div class="prop-legend-row">
+            <span class="prop-legend-title">Komposisi 514 Kabupaten/Kota</span>
+            <div class="prop-legend-items">
+              <span class="prop-legend-item"><i class="prop-dot dot-t1"></i><b>Tipologi 1:</b> 3,11%</span>
+              <span class="prop-legend-item"><i class="prop-dot dot-t2"></i><b>Tipologi 2:</b> 64,01%</span>
+              <span class="prop-legend-item"><i class="prop-dot dot-t3"></i><b>Tipologi 3:</b> 32,88%</span>
+            </div>
+          </div>
+          <div class="prop-bar" role="img" aria-label="Proporsi 3 Tipologi: Tipologi 1 3,11%, Tipologi 2 64,01%, Tipologi 3 32,88%">
+            <div class="prop-seg prop-seg-1" style="width:3.11%;" title="Tipologi 1: 16 wilayah (3,11%)"></div>
+            <div class="prop-seg prop-seg-2" style="width:64.01%;" title="Tipologi 2: 329 wilayah (64,01%)"></div>
+            <div class="prop-seg prop-seg-3" style="width:32.88%;" title="Tipologi 3: 169 wilayah (32,88%)"></div>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="card typology-card typ-1">
+            <div class="typ-top">
+              <span class="badge badge-c1">Tipologi 1</span>
+              <span class="typ-share">16 wilayah (3,11%)</span>
+            </div>
+            <h3 class="typ-title">Tantangan Struktural &amp; Biaya Tinggi</h3>
+            <p class="typ-desc-sm">Dominan di Papua Pegunungan, Papua Tengah, &amp; Papua Barat; kemiskinan dan garis kemiskinan tinggi dengan lama sekolah rendah.</p>
+            <div class="typ-metrics-3">
+              <div><span>P0 Miskin</span><b>32,02%</b></div>
+              <div><span>RLS</span><b>4,19 th</b></div>
+              <div><span>IPM</span><b>53,76</b></div>
+            </div>
+          </div>
+
+          <div class="card typology-card typ-2">
+            <div class="typ-top">
+              <span class="badge badge-c2">Tipologi 2</span>
+              <span class="typ-share">329 wilayah (64,01%)</span>
+            </div>
+            <h3 class="typ-title">Menengah &amp; Beban Populasi Utama</h3>
+            <p class="typ-desc-sm">Kelompok mayoritas kabupaten dengan profil pendidikan menengah, biaya hidup relatif rendah, namun jumlah jiwa miskin terbesar.</p>
+            <div class="typ-metrics-3">
+              <div><span>P0 Miskin</span><b>10,94%</b></div>
+              <div><span>RLS</span><b>8,34 th</b></div>
+              <div><span>IPM</span><b>72,45</b></div>
+            </div>
+          </div>
+
+          <div class="card typology-card typ-3">
+            <div class="typ-top">
+              <span class="badge badge-c3">Tipologi 3</span>
+              <span class="typ-share">169 wilayah (32,88%)</span>
+            </div>
+            <h3 class="typ-title">Kapasitas SDM Tinggi &amp; Urban</h3>
+            <p class="typ-desc-sm">Wilayah perkotaan dan pusat ekonomi dengan lama sekolah, IPM, serta PDRB lebih tinggi dan pengangguran terbuka lebih tinggi.</p>
+            <div class="typ-metrics-3">
+              <div><span>P0 Miskin</span><b>7,82%</b></div>
+              <div><span>RLS</span><b>10,38 th</b></div>
+              <div><span>IPM</span><b>78,90</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Cerita Masalah di Kiri + Tepat 1 Visual Geografis di Kanan -->
+        <div class="story-visual-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Fokus Masalah &amp; Implikasi Kebijakan</div>
+                <div class="card-desc">Mengapa pemetaan multi-indikator dan pengukuran ketidakpastian diperlukan</div>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li><b>Keterbatasan Peringkat Indikator Tunggal:</b> Menentukan prioritas hanya dari persentase kemiskinan (<code>P0</code>) dapat mengabaikan wilayah padat penduduk yang menampung jumlah jiwa miskin besar (seperti Kabupaten Bogor dengan 401,86 ribu jiwa meski P0 sebesar 6,26%).</li>
+              <li><b>Sifat Kontinum Wilayah:</b> Sebagian kabupaten/kota berada di perbatasan antartipologi; model keanggotaan fuzzy memperlihatkan gradasi ketidakpastian tersebut alih-alih memaksa batas kaku.</li>
+              <li><b>Batas Interpretasi (Non-Kausal):</b> Tipologi menggambarkan kemiripan profil kondisi daerah pada tahun 2025, bukan bukti bahwa satu indikator menyebabkan perubahan pada indikator lainnya.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Sebaran Tipologi per Wilayah Kepulauan</div>
+                <div class="card-desc">Proporsi 514 kab/kota (%) di 6 koridor geografis Indonesia</div>
+              </div>
+            </div>
+            <div id="chart-ov-regions" class="plot-box-compact"></div>
+          </div>
+        </div>
+
+        <!-- 4. Arsitektur 6 Fitur Jarak vs 6 Variabel Profiling -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Arsitektur 6 Fitur Jarak vs 6 Variabel Profiling</div>
+              <div class="card-desc">Menjaga kesetaraan bobot dimensi (2 fitur per domain) serta validasi eksternal yang independen</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peran Variabel</th>
+                  <th>Indikator &amp; Satuan</th>
+                  <th>Justifikasi Metodologis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge badge-c2">Fitur Jarak (6)</span></td>
+                  <td><code>p0_persen_miskin</code> (%), <code>garis_kemiskinan</code> (Rp/kap/bln), <code>rls_tahun</code> (th), <code>hls_tahun</code> (th), <code>tpt_persen</code> (%), <code>tpak_perempuan</code> (%)</td>
+                  <td>Mewakili 3 dimensi secara seimbang (Kemiskinan/Biaya Dasar, Pendidikan, Ketenagakerjaan) setelah standardisasi Z-score; bebas bias ukuran populasi.</td>
+                </tr>
+                <tr>
+                  <td><span class="badge badge-trans">Variabel Konteks / Profiling (6)</span></td>
+                  <td><code>ipm</code>, <code>p1_kedalaman_miskin</code>, <code>p2_keparahan_miskin</code>, <code>jumlah_penduduk_miskin</code>, <code>tpak_laki</code>, <code>pdrb_adhk_milyar</code></td>
+                  <td>Dikeluarkan dari perhitungan jarak: <code>IPM</code> menggandakan komponen pendidikan, <code>P1</code> berkorelasi sangat tinggi (<i>r</i> = 0,9159) dengan <code>P0</code>, sedangkan jumlah miskin dan PDRB bergantung ukuran penduduk.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KUALITAS DATA & EDA -->
+      <section class="tab-panel" id="tab-eda">
+        <!-- Toolbar Kontekstual Khusus Tab 2 -->
+        <div class="context-bar">
+          <div class="context-bar-title">Kontrol Eksplorasi Data (EDA)</div>
+          <div class="context-controls">
+            <div class="ctrl-inline">
+              <label for="eda-var-select">Indikator Distribusi</label>
+              <select id="eda-var-select" class="ctrl-select"></select>
+            </div>
+            <div class="ctrl-inline">
+              <label for="eda-province-select">Cakupan Wilayah EDA</label>
+              <select id="eda-province-select" class="ctrl-select">
+                <option value="ALL">Seluruh Indonesia (514 Kab/Kota)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label">Rekonsiliasi Pemekaran Papua</div>
+            <div class="kpi-val">26</div>
+            <div class="kpi-note">Duplikasi baris antar-blok provinsi lama &amp; baru digabung</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Penyeragaman Nama Wilayah</div>
+            <div class="kpi-val">7</div>
+            <div class="kpi-note">Variasi ejaan lintas tabel BPS diselaraskan ke nama kanonik</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Wilayah Nilai Ekstrem (MAD &gt; 3,5)</div>
+            <div class="kpi-val">43</div>
+            <div class="kpi-note">Dipertahankan seluruhnya sebagai variasi geografis nyata</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Redundansi Dihindari (P0 vs P1)</div>
+            <div class="kpi-val">r = 0,9159</div>
+            <div class="kpi-note">P1 dialihkan ke variabel konteks agar jarak tetap berimbang</div>
+          </div>
+        </div>
+
+        <div class="mid-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Sebaran Indikator Kabupaten/Kota (2025)</div>
+                <div class="card-desc" id="eda-dist-sub">Distribusi nasional dibandingkan garis median</div>
+              </div>
+            </div>
+            <div id="chart-eda-dist" class="plot-box"></div>
+            <div class="caption-note" id="eda-var-note"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Matriks Korelasi Pearson</div>
+                <div class="card-desc">6 fitur jarak ditambah P1 &amp; IPM untuk verifikasi independensi fitur</div>
+              </div>
+            </div>
+            <div id="chart-eda-corr" class="plot-box"></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Ringkasan Statistik Deskriptif (Skala Asli, n = 514)</div>
+                <div class="card-desc">Nilai pemusatan, sebaran, dan kemencengan sebelum standardisasi</div>
+              </div>
+            </div>
+            <div class="table-wrap table-scroll-sm">
+              <table id="table-eda-stats">
+                <thead>
+                  <tr>
+                    <th>Variabel</th>
+                    <th class="num">Mean</th>
+                    <th class="num">Median</th>
+                    <th class="num">SD</th>
+                    <th class="num">Min</th>
+                    <th class="num">Maks</th>
+                    <th class="num">Skew</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Temuan Audit: Persentase vs Beban Absolut &amp; Catatan Sumber</div>
+                <div class="card-desc">Pertimbangan kritis sebelum membentuk kesimpulan kebijakan</div>
+              </div>
+            </div>
+            <div class="callout-info">
+              <b>Kontras Persentase vs Jumlah Jiwa:</b> Kabupaten <b>Bogor</b> memiliki penduduk miskin absolut terbanyak secara nasional (<b>401,86 ribu jiwa</b>) dengan persentase <b>6,26%</b>. Sebaliknya, Kabupaten <b>Supiori</b> mencatat persentase tertinggi (<b>42,56%</b>) dengan jumlah <b>9,47 ribu jiwa</b>. Keduanya menuntut respons kebijakan yang berbeda.
+            </div>
+            <div class="callout-muted" style="margin-top: 10px;">
+              <b>Status Publikasi Data BPS:</b> Pada seri PDRB AdHK Pengeluaran (variabel konteks), BPS mencantumkan bahwa data tahun 2024 berstatus <i>angka sementara</i> dan 2025 berstatus <i>angka sangat sementara</i>. Karena itu, interpretasi skala PDRB diperlakukan sebagai indikasi konteks semata.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EKSPLORASI MODEL (KONTROL KONTEKSTUAL LIVE API) -->
+      <section class="tab-panel" id="tab-modeling">
+        <!-- Toolbar Kontekstual: Hanya menampilkan parameter milik metode aktif -->
+        <div class="context-bar">
+          <div class="context-bar-grid">
+            <div class="ctrl-inline">
+              <label for="ctrl-method">Metode Aktif</label>
+              <select id="ctrl-method" class="ctrl-select">
+                <option value="fcm" selected>FCM (Fuzzy C-Means)</option>
+                <option value="fpcm">FPCM (Fuzzy Possibilistic)</option>
+                <option value="kmeans">K-Means (Baseline)</option>
+                <option value="ward">Agglomerative (Ward)</option>
+                <option value="dbscan">DBSCAN (Density-Based)</option>
+                <option value="optics">OPTICS (Varying Density)</option>
+                <option value="multistage">Multistage (DBSCAN -&gt; KM)</option>
+                <option value="pcm">PCM (Possibilistic C-Means)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-inline param-group" id="wrap-k">
+              <div class="ctrl-head">
+                <label for="ctrl-k">Cluster (K)</label>
+                <span class="ctrl-val" id="val-k">3</span>
+              </div>
+              <input id="ctrl-k" type="range" min="2" max="6" step="1" value="3" />
+            </div>
+
+            <div class="ctrl-inline param-group" id="wrap-w">
+              <div class="ctrl-head">
+                <label for="ctrl-w">Fuzzifier (w)</label>
+                <span class="ctrl-val" id="val-w">1.2</span>
+              </div>
+              <input id="ctrl-w" type="range" min="1.2" max="2.0" step="0.1" value="1.2" />
+            </div>
+
+            <div class="ctrl-inline param-group" id="wrap-eps" hidden>
+              <div class="ctrl-head">
+                <label for="ctrl-eps">Epsilon (ε)</label>
+                <span class="ctrl-val" id="val-eps">1.3</span>
+              </div>
+              <input id="ctrl-eps" type="range" min="0.8" max="1.8" step="0.1" value="1.3" />
+            </div>
+
+            <div class="ctrl-inline param-group" id="wrap-minpts" hidden>
+              <div class="ctrl-head">
+                <label for="ctrl-minpts">MinPts</label>
+                <span class="ctrl-val" id="val-minpts">5</span>
+              </div>
+              <input id="ctrl-minpts" type="range" min="3" max="10" step="1" value="5" />
+            </div>
+
+            <div class="ctrl-inline">
+              <label for="ctrl-province">Filter Provinsi</label>
+              <select id="ctrl-province" class="ctrl-select">
+                <option value="ALL">Seluruh Indonesia (38)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-inline">
+              <label for="ctrl-status">Status Wilayah</label>
+              <select id="ctrl-status" class="ctrl-select">
+                <option value="all">Semua Wilayah</option>
+                <option value="transitional">Transisional FCM (&lt; 0,65)</option>
+                <option value="noise">Ekstrem DBSCAN (-1)</option>
+              </select>
+            </div>
+
+            <div class="ctrl-actions">
+              <button id="btn-reset" class="btn" type="button">Reset</button>
+              <a id="btn-export" class="btn btn-primary" href="/api/export">Unduh CSV</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label">Wilayah Ditampilkan</div>
+            <div class="kpi-val" id="kpi-count">514</div>
+            <div class="kpi-note" id="kpi-count-note">Dari total 514 kab/kota di 38 provinsi</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Metode &amp; Cluster Aktif</div>
+            <div class="kpi-val" id="kpi-clusters">K = 3</div>
+            <div class="kpi-note" id="kpi-clusters-note">FCM (w = 1,2) | 52 iterasi</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Validasi Internal</div>
+            <div class="kpi-val" id="kpi-sil">0,2893</div>
+            <div class="kpi-note" id="kpi-sil-note">MPC: 0,8800 | PCI: 0,9200 | DBI: 1,1635</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Ketidakpastian &amp; Ekstrem</div>
+            <div class="kpi-val" id="kpi-uncert">21 / 48</div>
+            <div class="kpi-note" id="kpi-uncert-note">21 transisional (U&lt;0,65) • 48 ekstrem DBSCAN</div>
+          </div>
+        </div>
+
+        <div class="mid-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Proyeksi PCA 2D Sebaran 514 Kabupaten/Kota</div>
+                <div class="card-desc">Lingkaran bertepi gelap menandai wilayah transisional (keanggotaan dominan FCM &lt; 0,65)</div>
+              </div>
+              <span class="badge badge-c2" id="badge-active-method">FCM</span>
+            </div>
+            <div id="chart-pca" class="plot-box"></div>
+            <div class="caption-note" id="pca-note">
+              <b>Catatan Skala &amp; Keterbatasan:</b> Proyeksi PCA 2D mencakup <b>66,52%</b> variasi total; seluruh jarak model dihitung pada ruang Z-score 6 dimensi penuh.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Validasi Silang pada Parameter Aktif</div>
+                <div class="card-desc">Skala Silhouette dimulai jujur dari 0 (rentang 0–0,45)</div>
+              </div>
+            </div>
+            <div id="chart-val-bars" class="plot-box"></div>
+            <div class="callout-muted" id="modeling-takeaway"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Kurva Diagnostik Pemilihan Parameter</div>
+              <div class="card-desc">Menunjukkan alasan empiris penetapan K = 3, ε = 1,3, dan w = 1,2</div>
+            </div>
+            <div class="seg-group" role="group" aria-label="Pilih Grafik Diagnostik">
+              <button class="seg-btn active" data-diag="k_sweep" type="button">Elbow &amp; Silhouette (K)</button>
+              <button class="seg-btn" data-diag="k_dist" type="button">k-Distance (ε)</button>
+              <button class="seg-btn" data-diag="w_sweep" type="button">Sensitivitas w (FCM)</button>
+              <button class="seg-btn" data-diag="conv" type="button">Konvergensi Objektif</button>
+            </div>
+          </div>
+          <div id="chart-diag" class="plot-box-tall"></div>
+        </div>
+
+        <div class="card">
+          <div class="table-head">
+            <div>
+              <div class="card-title">Inspeksi Kabupaten/Kota: Profil Asli, Keanggotaan Fuzzy (U), &amp; Typicality (T)</div>
+              <div class="card-desc">Klik baris mana saja untuk melihat rincian derajat keanggotaan dan posisi Z-score wilayah tersebut</div>
+            </div>
+            <input id="search-region" class="search-input" type="search" placeholder="Cari kabupaten/kota atau provinsi..." />
+          </div>
+          <div class="table-wrap table-scroll">
+            <table id="table-regions">
+              <thead>
+                <tr>
+                  <th>Kabupaten/Kota</th>
+                  <th>Provinsi</th>
+                  <th class="num">P0 (%)</th>
+                  <th class="num">GK (Rp)</th>
+                  <th class="num">RLS (th)</th>
+                  <th class="num">TPT (%)</th>
+                  <th class="num">IPM</th>
+                  <th class="num">Max U</th>
+                  <th class="num">Max T</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-foot" id="table-regions-foot"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: KOMPARASI METODE -->
+      <section class="tab-panel" id="tab-comparison">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Evaluasi Metode Hard &amp; Density-Based</div>
+                <div class="card-desc">Indeks internal DBSCAN/OPTICS dihitung hanya pada observasi non-noise</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="table-comp-hard">
+                <thead>
+                  <tr>
+                    <th>Metode</th>
+                    <th class="num">Cluster</th>
+                    <th class="num">Noise (%)</th>
+                    <th class="num">Silhouette</th>
+                    <th class="num">DBI</th>
+                    <th class="num">BSS/TSS</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Evaluasi Metode Fuzzy &amp; Possibilistic</div>
+                <div class="card-desc">Indeks partisi PEI/PCI/MPC hanya terdefinisi saat jumlah keanggotaan = 1</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="table-comp-fuzzy">
+                <thead>
+                  <tr>
+                    <th>Metode</th>
+                    <th class="num">Iter</th>
+                    <th class="num">PEI</th>
+                    <th class="num">PCI</th>
+                    <th class="num">MPC</th>
+                    <th class="num">Clus. Argmax</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">OPTICS Reachability Plot (min_samples = 5)</div>
+              <div class="card-desc">Lembah menandakan kawasan berkepadatan relatif tinggi; puncak menandakan daerah berkarakteristik jauh dari inti</div>
+            </div>
+          </div>
+          <div id="chart-optics" class="plot-box"></div>
+        </div>
+
+        <div class="three-col">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:6px;">1. Jebakan Evaluasi Satu Metrik</div>
+            <p class="prose-sm">Pada uji OPTICS dengan <code>min_cluster_size = 0,02</code>, nilai Silhouette mencapai <b>0,7316</b>, tetapi <b>93,97%</b> kabupaten/kota dibuang sebagai noise. Evaluasi kepadatan wajib membaca metrik bersama proporsi noise.</p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:6px;">2. Mengapa Multistage Tidak Dipilih</div>
+            <p class="prose-sm">Memaksa 48 wilayah ekstrem DBSCAN (ε=1,3) ke dalam sub-cluster K-Means hanya menghilangkan label noise (0%), namun menurunkan Silhouette dari <b>0,2131</b> ke <b>0,1797</b> dan menaikkan DBI menjadi <b>1,8241</b>.</p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:6px;">3. Coincident Cluster PCM vs FPCM</div>
+            <p class="prose-sm">Pada data kontinum, centroid <b>PCM</b> tanpa kendala jumlah baris tertarik ke pusat kepadatan yang sama (kolaps menjadi 1 cluster pada argmax). <b>FPCM</b> mengatasi masalah tersebut sekaligus menjaga stabilitas 3 cluster.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROFIL & BATASAN -->
+      <section class="tab-panel" id="tab-profiles">
+        <!-- Toolbar Kontekstual Tab 5 -->
+        <div class="context-bar">
+          <div class="context-bar-title">Konteks Tampilan Profil (<span id="prof-method-badge">FCM</span>)</div>
+          <div class="context-controls">
+            <div class="ctrl-inline">
+              <label for="prof-cluster-filter">Sorot Wilayah Berdasarkan Tipologi</label>
+              <select id="prof-cluster-filter" class="ctrl-select">
+                <option value="ALL">Semua Tipologi</option>
+                <option value="1">Tipologi / Cluster 1</option>
+                <option value="2">Tipologi / Cluster 2</option>
+                <option value="3">Tipologi / Cluster 3</option>
+                <option value="TRANS">Wilayah Transisional (U &lt; 0,65)</option>
+                <option value="NOISE">Wilayah Ekstrem DBSCAN (-1)</option>
+              </select>
+            </div>
+            <div class="ctrl-actions">
+              <a id="btn-export-prof" class="btn btn-primary" href="/api/export">Unduh CSV</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Profil Rata-rata Z-Score per Cluster (<span id="prof-method-name">FCM</span>)</div>
+              <div class="card-desc">Garis 0 adalah rata-rata nasional 514 kabupaten/kota; IPM ditampilkan sebagai konfirmasi konteks eksternal</div>
+            </div>
+          </div>
+          <div id="chart-profile-z" class="plot-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Rata-rata Variabel Asli &amp; Konteks per Kelompok</div>
+              <div class="card-desc">Disajikan dalam satuan asli untuk interpretasi substantif kebijakan daerah</div>
+            </div>
+          </div>
+          <div class="table-wrap table-scroll-sm">
+            <table id="table-profiles-orig">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-head">
+            <div>
+              <div class="card-title">Daftar Wilayah Terpilih (<span id="prof-list-count">21</span> Wilayah <span id="prof-list-scope">Sorotan</span>)</div>
+              <div class="card-desc">Klik baris untuk membuka profil lengkap daerah; ketik nama kab/kota atau provinsi untuk mencari langsung</div>
+            </div>
+            <input id="search-prof-region" class="search-input" type="search" placeholder="Cari kabupaten/kota atau provinsi..." />
+          </div>
+          <div class="table-wrap table-scroll-sm">
+            <table id="table-prof-highlights">
+              <thead>
+                <tr>
+                  <th>Kabupaten/Kota</th>
+                  <th>Provinsi</th>
+                  <th class="num">P0 (%)</th>
+                  <th class="num">Garis Miskin</th>
+                  <th class="num">RLS (th)</th>
+                  <th class="num">IPM</th>
+                  <th class="num">Max U</th>
+                  <th class="num">Max T</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Kapan Metode Berbeda Memberikan Informasi Tambahan?</div>
+                <div class="card-desc">Studi kasus wilayah nyata dari data tahun 2025</div>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li><b>Wilayah Transisional (FCM):</b> Sebanyak 21 daerah memiliki <code>max_u &lt; 0,65</code>, seperti <b>Tambrauw</b> (U1=0,492 vs U2=0,501), <b>Langkat</b> (U2=0,487 vs U3=0,513), dan <b>Sukoharjo</b> (U2=0,472 vs U3=0,528).</li>
+              <li><b>Kasus Hibrida (Supiori):</b> Mencatat <code>P0</code> tertinggi nasional (<b>42,56%</b>) namun <code>RLS</code> <b>9,39 tahun</b> dan <code>IPM</code> <b>67,30</b>—sehingga terbagi di FCM (<code>max_u=0,490</code>), bertypicality rendah di PCM (<code>0,004</code>), dan berlabel <code>-1</code> di DBSCAN.</li>
+              <li><b>Wilayah Ekstrem Konsisten (PCM + DBSCAN):</b> <b>Puncak</b>, <b>Nduga</b>, <b>Intan Jaya</b>, <b>Pegunungan Bintang</b>, dan <b>Lanny Jaya</b> memiliki typicality <code>&le; 0,0001</code>—menandakan kondisi geografis/struktural unik yang tidak boleh diperlakukan sebagai kesalahan input.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Keterbatasan Analisis &amp; Ruang Lingkup Kesimpulan</div>
+                <div class="card-desc">Pernyataan kehati-hatian agar kesimpulan tetap proporsional terhadap bukti</div>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li><b>Kesimpulan Utama:</b> Pada <code>K=3</code> dan <code>w=1,2</code>, FCM dan FPCM menghasilkan pengelompokan yang konsisten dengan K-Means (99,61%) sekaligus menjaga ukuran ketidakpastian perbatasan cluster (<code>MPC = 0,8800</code>).</li>
+              <li><b>Batasan Data:</b> Data bersifat <i>cross-sectional</i> tahun 2025 (tidak memotret dinamika antarwaktu), dan angka PDRB konteks 2025 berstatus sangat sementara dari BPS.</li>
+              <li><b>Batasan Metode:</b> Silhouette ~0,29 menunjukkan pemisahan sedang pada struktur kontinu; jarak Euclidean memberi bobot setara pada 6 fitur terstandardisasi tanpa bobot spasial antarwilayah.</li>
+              <li><b>Arah Pengembangan:</b> Integrasi indikator kesehatan/sanitasi, panel spasio-temporal, serta pengujian autokorelasi spasial (Moran's I) untuk melihat pengelompokan geografis.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Detail Wilayah -->
+  <div id="detail-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" class="card-title">Detail Wilayah</h2>
+          <p id="modal-sub" class="card-desc"></p>
+        </div>
+        <button id="modal-close" class="btn" type="button">Tutup</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

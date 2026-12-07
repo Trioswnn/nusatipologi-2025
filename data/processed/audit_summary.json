@@ -1,0 +1,654 @@
+{
+  "target_year": 2025,
+  "feature_columns": [
+    "p0_persen_miskin",
+    "garis_kemiskinan",
+    "rls_tahun",
+    "hls_tahun",
+    "tpt_persen",
+    "tpak_perempuan"
+  ],
+  "context_columns": [
+    "ipm",
+    "p1_kedalaman_miskin",
+    "p2_keparahan_miskin",
+    "jumlah_penduduk_miskin",
+    "tpak_laki",
+    "pdrb_adhk_milyar"
+  ],
+  "validation": {
+    "n_kab_kota": 514,
+    "n_unique_kab_kota": 514,
+    "n_provinces": 38,
+    "total_missing": 0,
+    "all_assertions_passed": true
+  },
+  "indicator_audits": [
+    {
+      "column_name": "p0_persen_miskin",
+      "filename": "Persentase Penduduk Miskin (P0) Menurut Kabupaten_Kota.xlsx",
+      "domain": "Kemiskinan",
+      "total_sheet_rows": 556,
+      "aggregate_rows_skipped": 38,
+      "raw_kabkot_rows": 514,
+      "duplicate_rows_coalesced": 0,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "Tidak ada data Susenas Maret 2015 di Kabupaten Nduga, Provinsi Papua. Angka kemiskinan Kab Nduga tahun 2015 memakai angka tahun 2014<br /><br /><b>Definisi :</b> Bagian dari populasi penduduk yang tidak mampu memenuhi hak dasar (hak atas pangan, sandang, layanan kesehatan, layanan pendidikan, pekerjaan dan berusaha, dan/atau perumahan) secara layak dan mandiri dan memiliki rata-rata pengeluaran pe"
+    },
+    {
+      "column_name": "p1_kedalaman_miskin",
+      "filename": "Indeks Kedalaman Kemiskinan (P1) Menurut Kabupaten_Kota.xlsx",
+      "domain": "Kemiskinan",
+      "total_sheet_rows": 556,
+      "aggregate_rows_skipped": 38,
+      "raw_kabkot_rows": 514,
+      "duplicate_rows_coalesced": 0,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "Tidak ada data Susenas Maret 2015 di Kabupaten Nduga, Provinsi Papua . Angka kemiskinan Kab Nduga tahun 2015 memakai angka tahun 2014"
+    },
+    {
+      "column_name": "p2_keparahan_miskin",
+      "filename": "Indeks Keparahan Kemiskinan (P2) Menurut Kabupaten_Kota.xlsx",
+      "domain": "Kemiskinan",
+      "total_sheet_rows": 556,
+      "aggregate_rows_skipped": 38,
+      "raw_kabkot_rows": 514,
+      "duplicate_rows_coalesced": 0,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "Tidak ada data Susenas Maret 2015 di Kabupaten Nduga, Provinsi Papua . Angka kemiskinan Kab Nduga tahun 2015 memakai angka tahun 2014"
+    },
+    {
+      "column_name": "garis_kemiskinan",
+      "filename": "Garis Kemiskinan Menurut Kabupaten_Kota.xlsx",
+      "domain": "Kemiskinan",
+      "total_sheet_rows": 556,
+      "aggregate_rows_skipped": 38,
+      "raw_kabkot_rows": 514,
+      "duplicate_rows_coalesced": 0,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "Tidak ada data Susenas Maret 2015 di Kabupaten Nduga, Provinsi Papua . Angka kemiskinan Kab Nduga tahun 2015 memakai angka tahun 2014"
+    },
+    {
+      "column_name": "jumlah_penduduk_miskin",
+      "filename": "Jumlah Penduduk Miskin (Ribu Jiwa) Menurut Kabupaten_Kota.xlsx",
+      "domain": "Kemiskinan",
+      "total_sheet_rows": 556,
+      "aggregate_rows_skipped": 38,
+      "raw_kabkot_rows": 514,
+      "duplicate_rows_coalesced": 0,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "<br /><br /><br />Tidak ada data Susenas Maret 2015 di Kabupaten Nduga, Provinsi Papua.Angka kemiskinan Kab Nduga tahun 2015 memakai angka tahun 2014<br /><br /><br /><br />"
+    },
+    {
+      "column_name": "ipm",
+      "filename": "[Metode Baru] Indeks Pembangunan Manusia (Umur Harapan Hidup Hasil Long Form SP2020).xlsx",
+      "domain": "Pembangunan Manusia",
+      "total_sheet_rows": 583,
+      "aggregate_rows_skipped": 39,
+      "raw_kabkot_rows": 540,
+      "duplicate_rows_coalesced": 26,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "Untuk penjelasan lebih lanjut mengenai IPM metode baru silahkan klik link di bawah ini | <br /><a href=\"https://searchengine.web.bps.go.id/filemenu/Booklet-IPM-Metode-Baru.pdf\">-Booklet IPM metode Baru</a> | <br /><a href=\"https://searchengine.web.bps.go.id/filemenu/Bahan-Sosialisasi-IPM-Metode-Baru.pdf\">-Bahan Sosialisasi IPM metode baru</a>"
+    },
+    {
+      "column_name": "rls_tahun",
+      "filename": "66_[Metode Baru] Rata-rata Lama Sekolah.xlsx",
+      "domain": "Pendidikan",
+      "total_sheet_rows": 583,
+      "aggregate_rows_skipped": 39,
+      "raw_kabkot_rows": 540,
+      "duplicate_rows_coalesced": 26,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "<br /><br /><br />Untuk penjelasan lebih lanjut mengenai IPM metode baru silahkan klik link di bawah ini | <br /><a href=\"https://searchengine.web.bps.go.id/filemenu/Booklet-IPM-Metode-Baru.pdf\">-Booklet IPM metode Baru</a> | <br /><a href=\"https://searchengine.web.bps.go.id/filemenu/Bahan-Sosialisasi-IPM-Metode-Baru.pdf\">-Bahan Sosialisasi IPM metode baru</a><br /><br /><br /><br />"
+    },
+    {
+      "column_name": "hls_tahun",
+      "filename": "67_[Metode Baru] Harapan Lama Sekolah.xlsx",
+      "domain": "Pendidikan",
+      "total_sheet_rows": 583,
+      "aggregate_rows_skipped": 39,
+      "raw_kabkot_rows": 540,
+      "duplicate_rows_coalesced": 26,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "<br /><br /><br />Untuk penjelasan lebih lanjut mengenai IPM metode baru silahkan klik link di bawah ini | <br /><a href=\"https://searchengine.web.bps.go.id/filemenu/Booklet-IPM-Metode-Baru.pdf\">-Booklet IPM metode Baru</a> | <br /><a href=\"https://searchengine.web.bps.go.id/filemenu/Bahan-Sosialisasi-IPM-Metode-Baru.pdf\">-Bahan Sosialisasi IPM metode baru</a><br /><br /><br /><br />"
+    },
+    {
+      "column_name": "tpt_persen",
+      "filename": "Tingkat Pengangguran Terbuka menurut Jenis Kelamin dan Kabupaten_Kota.xlsx",
+      "domain": "Ketenagakerjaan",
+      "total_sheet_rows": 584,
+      "aggregate_rows_skipped": 39,
+      "raw_kabkot_rows": 540,
+      "duplicate_rows_coalesced": 26,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "<b>Definisi:</b> <b>Tingkat pengangguran terbuka</b> adalah persentase jumlah pengangguran terhadap jumlah angkatan kerja. <b>Angkatan Kerja</b> adalah penduduk usia kerja (15 tahun ke atas) yang bekerja atau punya pekerjaan namun sementara tidak bekerja, dan pengangguran. <b>Pengangguran</b> yaitu penduduk yang aktif mencari pekerjaan, penduduk yang sedang mempersiapkan usaha/pekerjaan baru, pend"
+    },
+    {
+      "column_name": "tpak_perempuan",
+      "filename": "Tingkat Partisipasi Angkatan Kerja Menurut Jenis Kelamin.xlsx",
+      "domain": "Ketenagakerjaan",
+      "total_sheet_rows": 584,
+      "aggregate_rows_skipped": 39,
+      "raw_kabkot_rows": 540,
+      "duplicate_rows_coalesced": 26,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "-_x000d_ | <strong>Definisi</strong> : bagian dari penduduk berusia 15 tahun ke atas yang bekerja, memiliki pekerjaan tetapi sementara tidak bekerja, dan sedang mencari pekerjaan/menganggur_x000d_"
+    },
+    {
+      "column_name": "tpak_laki",
+      "filename": "Tingkat Partisipasi Angkatan Kerja Menurut Jenis Kelamin.xlsx",
+      "domain": "Ketenagakerjaan",
+      "total_sheet_rows": 584,
+      "aggregate_rows_skipped": 39,
+      "raw_kabkot_rows": 540,
+      "duplicate_rows_coalesced": 26,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "-_x000d_ | <strong>Definisi</strong> : bagian dari penduduk berusia 15 tahun ke atas yang bekerja, memiliki pekerjaan tetapi sementara tidak bekerja, dan sedang mencari pekerjaan/menganggur_x000d_"
+    },
+    {
+      "column_name": "pdrb_adhk_milyar",
+      "filename": "[SERI 2010] PDRB Atas Dasar Harga Konstan (2010=100) Menurut Pengeluaran Kabupaten_Kota.xlsx",
+      "domain": "Ekonomi Regional",
+      "total_sheet_rows": 519,
+      "aggregate_rows_skipped": 0,
+      "raw_kabkot_rows": 514,
+      "duplicate_rows_coalesced": 0,
+      "unique_kabkot_count": 514,
+      "missing_after_coalesce": 0,
+      "footer_notes": "Tahun 2024: Angka sementara Tahun 2025: Angka sangat sementara"
+    }
+  ],
+  "eda": {
+    "descriptive_stats": {
+      "p0_persen_miskin": {
+        "count": 514.0,
+        "mean": 10.5719,
+        "std": 6.9279,
+        "min": 1.9,
+        "25%": 5.9625,
+        "median": 8.745,
+        "75%": 12.7775,
+        "max": 42.56,
+        "iqr": 6.815,
+        "skewness": 1.7746
+      },
+      "garis_kemiskinan": {
+        "count": 514.0,
+        "mean": 589697.4475,
+        "std": 138067.7729,
+        "min": 344125.0,
+        "25%": 486150.0,
+        "median": 563133.0,
+        "75%": 659754.5,
+        "max": 1253343.0,
+        "iqr": 173604.5,
+        "skewness": 1.1217
+      },
+      "rls_tahun": {
+        "count": 514.0,
+        "mean": 8.879,
+        "std": 1.5984,
+        "min": 2.19,
+        "25%": 7.97,
+        "median": 8.745,
+        "75%": 9.7975,
+        "max": 13.37,
+        "iqr": 1.8275,
+        "skewness": -0.4338
+      },
+      "hls_tahun": {
+        "count": 514.0,
+        "mean": 13.2807,
+        "std": 1.2822,
+        "min": 4.73,
+        "25%": 12.69,
+        "median": 13.2,
+        "75%": 13.8575,
+        "max": 17.95,
+        "iqr": 1.1675,
+        "skewness": -1.264
+      },
+      "tpt_persen": {
+        "count": 514.0,
+        "mean": 4.1823,
+        "std": 1.8908,
+        "min": 0.14,
+        "25%": 2.84,
+        "median": 3.85,
+        "75%": 5.2875,
+        "max": 11.37,
+        "iqr": 2.4475,
+        "skewness": 0.6489
+      },
+      "tpak_perempuan": {
+        "count": 514.0,
+        "mean": 58.4788,
+        "std": 10.2447,
+        "min": 28.98,
+        "25%": 51.2475,
+        "median": 57.285,
+        "75%": 64.5775,
+        "max": 95.91,
+        "iqr": 13.33,
+        "skewness": 0.628
+      },
+      "ipm": {
+        "count": 514.0,
+        "mean": 73.9876,
+        "std": 6.033,
+        "min": 40.35,
+        "25%": 71.4,
+        "median": 73.87,
+        "75%": 76.7925,
+        "max": 89.55,
+        "iqr": 5.3925,
+        "skewness": -1.0505
+      },
+      "p1_kedalaman_miskin": {
+        "count": 514.0,
+        "mean": 1.6027,
+        "std": 1.4874,
+        "min": 0.04,
+        "25%": 0.6725,
+        "median": 1.15,
+        "75%": 1.89,
+        "max": 12.24,
+        "iqr": 1.2175,
+        "skewness": 2.559
+      },
+      "p2_keparahan_miskin": {
+        "count": 514.0,
+        "mean": 0.3948,
+        "std": 0.4927,
+        "min": 0.0,
+        "25%": 0.12,
+        "median": 0.25,
+        "75%": 0.43,
+        "max": 4.96,
+        "iqr": 0.31,
+        "skewness": 3.7355
+      },
+      "jumlah_penduduk_miskin": {
+        "count": 514.0,
+        "mean": 46.4103,
+        "std": 51.2576,
+        "min": 1.59,
+        "25%": 13.825,
+        "median": 26.235,
+        "75%": 61.975,
+        "max": 401.86,
+        "iqr": 48.15,
+        "skewness": 2.3366
+      },
+      "tpak_laki": {
+        "count": 514.0,
+        "mean": 84.1231,
+        "std": 4.3434,
+        "min": 60.23,
+        "25%": 81.5675,
+        "median": 84.925,
+        "75%": 87.045,
+        "max": 96.71,
+        "iqr": 5.4775,
+        "skewness": -0.9901
+      },
+      "pdrb_adhk_milyar": {
+        "count": 514.0,
+        "mean": 26847.3853,
+        "std": 58869.6001,
+        "min": 185.08,
+        "25%": 4324.81,
+        "median": 10866.075,
+        "75%": 24079.29,
+        "max": 560760.04,
+        "iqr": 19754.48,
+        "skewness": 5.8603
+      }
+    },
+    "feature_correlation": {
+      "p0_persen_miskin": {
+        "p0_persen_miskin": 1.0,
+        "garis_kemiskinan": 0.1543,
+        "rls_tahun": -0.5299,
+        "hls_tahun": -0.4597,
+        "tpt_persen": -0.2416,
+        "tpak_perempuan": 0.3446
+      },
+      "garis_kemiskinan": {
+        "p0_persen_miskin": 0.1543,
+        "garis_kemiskinan": 1.0,
+        "rls_tahun": 0.1924,
+        "hls_tahun": -0.0311,
+        "tpt_persen": 0.2394,
+        "tpak_perempuan": -0.0816
+      },
+      "rls_tahun": {
+        "p0_persen_miskin": -0.5299,
+        "garis_kemiskinan": 0.1924,
+        "rls_tahun": 1.0,
+        "hls_tahun": 0.794,
+        "tpt_persen": 0.4319,
+        "tpak_perempuan": -0.3571
+      },
+      "hls_tahun": {
+        "p0_persen_miskin": -0.4597,
+        "garis_kemiskinan": -0.0311,
+        "rls_tahun": 0.794,
+        "hls_tahun": 1.0,
+        "tpt_persen": 0.3521,
+        "tpak_perempuan": -0.2628
+      },
+      "tpt_persen": {
+        "p0_persen_miskin": -0.2416,
+        "garis_kemiskinan": 0.2394,
+        "rls_tahun": 0.4319,
+        "hls_tahun": 0.3521,
+        "tpt_persen": 1.0,
+        "tpak_perempuan": -0.5368
+      },
+      "tpak_perempuan": {
+        "p0_persen_miskin": 0.3446,
+        "garis_kemiskinan": -0.0816,
+        "rls_tahun": -0.3571,
+        "hls_tahun": -0.2628,
+        "tpt_persen": -0.5368,
+        "tpak_perempuan": 1.0
+      }
+    },
+    "outlier_flags_mad35": [
+      {
+        "feature": "p0_persen_miskin",
+        "n_outliers_mad35": 32,
+        "sample_regions": [
+          "Maluku Barat Daya",
+          "Sabu Raijua",
+          "Sumba Barat",
+          "Sumba Barat Daya",
+          "Sumba Tengah",
+          "Sumba Timur",
+          "Biak Numfor",
+          "Kepulauan Yapen",
+          "Mamberamo Raya",
+          "Supiori"
+        ]
+      },
+      {
+        "feature": "garis_kemiskinan",
+        "n_outliers_mad35": 5,
+        "sample_regions": [
+          "Kota Jayapura",
+          "Kota Sorong",
+          "Lanny Jaya",
+          "Pegunungan Bintang",
+          "Mimika"
+        ]
+      },
+      {
+        "feature": "rls_tahun",
+        "n_outliers_mad35": 10,
+        "sample_regions": [
+          "Kota Banda Aceh",
+          "Lanny Jaya",
+          "Mamberamo Tengah",
+          "Nduga",
+          "Pegunungan Bintang",
+          "Tolikara",
+          "Yalimo",
+          "Deiyai",
+          "Intan Jaya",
+          "Puncak"
+        ]
+      },
+      {
+        "feature": "hls_tahun",
+        "n_outliers_mad35": 19,
+        "sample_regions": [
+          "Kota Banda Aceh",
+          "Kota Yogyakarta",
+          "Sleman",
+          "Kota Kupang",
+          "Lanny Jaya",
+          "Mamberamo Tengah",
+          "Nduga",
+          "Pegunungan Bintang",
+          "Tolikara",
+          "Yahukimo"
+        ]
+      },
+      {
+        "feature": "tpt_persen",
+        "n_outliers_mad35": 2,
+        "sample_regions": [
+          "Kota Ambon",
+          "Kota Sorong"
+        ]
+      },
+      {
+        "feature": "tpak_perempuan",
+        "n_outliers_mad35": 4,
+        "sample_regions": [
+          "Lanny Jaya",
+          "Nduga",
+          "Tolikara",
+          "Yahukimo"
+        ]
+      }
+    ],
+    "total_regions_with_any_feature_outlier": 43,
+    "regions_with_any_feature_outlier": [
+      {
+        "kab_kota": "Kota Banda Aceh",
+        "provinsi": "Aceh"
+      },
+      {
+        "kab_kota": "Kota Yogyakarta",
+        "provinsi": "D I Yogyakarta"
+      },
+      {
+        "kab_kota": "Sleman",
+        "provinsi": "D I Yogyakarta"
+      },
+      {
+        "kab_kota": "Kota Ambon",
+        "provinsi": "Maluku"
+      },
+      {
+        "kab_kota": "Maluku Barat Daya",
+        "provinsi": "Maluku"
+      },
+      {
+        "kab_kota": "Kota Kupang",
+        "provinsi": "Nusa Tenggara Timur"
+      },
+      {
+        "kab_kota": "Sabu Raijua",
+        "provinsi": "Nusa Tenggara Timur"
+      },
+      {
+        "kab_kota": "Sumba Barat",
+        "provinsi": "Nusa Tenggara Timur"
+      },
+      {
+        "kab_kota": "Sumba Barat Daya",
+        "provinsi": "Nusa Tenggara Timur"
+      },
+      {
+        "kab_kota": "Sumba Tengah",
+        "provinsi": "Nusa Tenggara Timur"
+      },
+      {
+        "kab_kota": "Sumba Timur",
+        "provinsi": "Nusa Tenggara Timur"
+      },
+      {
+        "kab_kota": "Biak Numfor",
+        "provinsi": "Papua"
+      },
+      {
+        "kab_kota": "Kepulauan Yapen",
+        "provinsi": "Papua"
+      },
+      {
+        "kab_kota": "Kota Jayapura",
+        "provinsi": "Papua"
+      },
+      {
+        "kab_kota": "Mamberamo Raya",
+        "provinsi": "Papua"
+      },
+      {
+        "kab_kota": "Supiori",
+        "provinsi": "Papua"
+      },
+      {
+        "kab_kota": "Waropen",
+        "provinsi": "Papua"
+      },
+      {
+        "kab_kota": "Manokwari Selatan",
+        "provinsi": "Papua Barat"
+      },
+      {
+        "kab_kota": "Pegunungan Arfak",
+        "provinsi": "Papua Barat"
+      },
+      {
+        "kab_kota": "Teluk Wondama",
+        "provinsi": "Papua Barat"
+      },
+      {
+        "kab_kota": "Kota Sorong",
+        "provinsi": "Papua Barat Daya"
+      },
+      {
+        "kab_kota": "Maybrat",
+        "provinsi": "Papua Barat Daya"
+      },
+      {
+        "kab_kota": "Tambrauw",
+        "provinsi": "Papua Barat Daya"
+      },
+      {
+        "kab_kota": "Jayawijaya",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Lanny Jaya",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Mamberamo Tengah",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Nduga",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Pegunungan Bintang",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Tolikara",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Yahukimo",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Yalimo",
+        "provinsi": "Papua Pegunungan"
+      },
+      {
+        "kab_kota": "Asmat",
+        "provinsi": "Papua Selatan"
+      },
+      {
+        "kab_kota": "Mappi",
+        "provinsi": "Papua Selatan"
+      },
+      {
+        "kab_kota": "Deiyai",
+        "provinsi": "Papua Tengah"
+      },
+      {
+        "kab_kota": "Dogiyai",
+        "provinsi": "Papua Tengah"
+      },
+      {
+        "kab_kota": "Intan Jaya",
+        "provinsi": "Papua Tengah"
+      },
+      {
+        "kab_kota": "Mimika",
+        "provinsi": "Papua Tengah"
+      },
+      {
+        "kab_kota": "Paniai",
+        "provinsi": "Papua Tengah"
+      },
+      {
+        "kab_kota": "Puncak",
+        "provinsi": "Papua Tengah"
+      },
+      {
+        "kab_kota": "Puncak Jaya",
+        "provinsi": "Papua Tengah"
+      },
+      {
+        "kab_kota": "Kota Palu",
+        "provinsi": "Sulawesi Tengah"
+      },
+      {
+        "kab_kota": "Kota Kendari",
+        "provinsi": "Sulawesi Tenggara"
+      },
+      {
+        "kab_kota": "Kota Padang",
+        "provinsi": "Sumatera Barat"
+      }
+    ]
+  },
+  "scaler_params": {
+    "p0_persen_miskin": {
+      "mean": 10.571887159533075,
+      "std": 6.921139903732157
+    },
+    "garis_kemiskinan": {
+      "mean": 589697.4474708171,
+      "std": 137933.4003406542
+    },
+    "rls_tahun": {
+      "mean": 8.879046692607004,
+      "std": 1.5968832927731722
+    },
+    "hls_tahun": {
+      "mean": 13.280719844357979,
+      "std": 1.2809273100581837
+    },
+    "tpt_persen": {
+      "mean": 4.18227626459144,
+      "std": 1.8889998160404444
+    },
+    "tpak_perempuan": {
+      "mean": 58.47877431906614,
+      "std": 10.234744206116357
+    }
+  },
+  "outputs": {
+    "clean_csv": "data\\processed\\kabkot_2025_clean.csv",
+    "scaled_csv": "data\\processed\\kabkot_2025_scaled.csv"
+  }
+}

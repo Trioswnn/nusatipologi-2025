@@ -1,0 +1,4 @@
+cluster,n_wilayah,persen_wilayah,p0_persen_miskin,garis_kemiskinan,rls_tahun,hls_tahun,tpt_persen,tpak_perempuan,ipm,p1_kedalaman_miskin,p2_keparahan_miskin,jumlah_penduduk_miskin,tpak_laki,pdrb_adhk_milyar
+1,16,3.11,32.015,864814.938,4.194,9.068,2.321,81.452,53.76,5.247,1.387,38.568,86.358,1550.474
+2,329,64.01,10.943,531227.216,8.337,12.992,3.411,60.079,72.449,1.619,0.383,49.388,85.322,15631.5
+3,169,32.88,7.819,677477.485,10.378,14.241,5.86,53.189,78.899,1.225,0.323,41.356,81.577,51076.833
